@@ -28,6 +28,9 @@ coverage
 
 .eslintcache
 
+# Secrets
+.env
+
 # Cypress
 /cypress/videos/
 /cypress/screenshots/
