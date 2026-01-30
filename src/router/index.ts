@@ -1,4 +1,5 @@
 import SongList from '@/pages/SongList.vue';
+import SongText from '@/pages/SongText.vue';
 import { createRouter, createWebHistory } from 'vue-router';
 
 const router = createRouter({
@@ -6,6 +7,7 @@ const router = createRouter({
   routes: [
     { path: '/', redirect: '/songs' },
     { path: '/songs', component: SongList },
+    { path: '/song/:uuid', component: SongText },
   ],
 });
 

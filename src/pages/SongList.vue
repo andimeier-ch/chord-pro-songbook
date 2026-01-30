@@ -1,34 +1,16 @@
 <script setup lang="ts">
+import fetchSongData from '@/lib/fetchSongData';
 import { ref } from 'vue';
-
-interface Song {
-  id: string;
-  num: number;
-  title: string;
-  url: string;
-  uuid: string;
-}
+import type { Song, SongListResponse } from '@/types';
 
 const songs = ref<Song[]>([]);
 const isLoading = ref<boolean>(false);
 
 async function getSongs() {
-  const baseURL = import.meta.env.VITE_CHORD_PRO_BASE_URL;
-  const username = import.meta.env.VITE_CHORD_PRO_BASE_USERNAME;
-  const password = import.meta.env.VITE_CHORD_PRO_BASE_PASSWORD;
-  const base64Credentials = btoa(`${username}:${password}`);
-
   isLoading.value = true;
 
-  const result = await fetch(`${baseURL}/api/songs`, {
-    headers: {
-      Authorization: `Basic ${base64Credentials}`,
-      Accept: 'application/json',
-    },
-  });
-
-  const body = await result.json();
-  songs.value = body.data;
+  const songData: SongListResponse = await fetchSongData('/api/songs');
+  songs.value = songData.data;
 
   isLoading.value = false;
 }
