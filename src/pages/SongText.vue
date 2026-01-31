@@ -4,16 +4,15 @@ import { ref } from 'vue';
 import ChordSheetJS from 'chordsheetjs';
 import { useRoute } from 'vue-router';
 import LoadingSpinner from '@/components/LoadingSpinner.vue';
-
-type Metadata = string | string[] | undefined;
+import TheHeader from '@/components/TheHeader.vue';
 
 const route = useRoute();
 const uuid = route.params.uuid as string;
 
 const songText = ref<string>('');
-const title = ref<Metadata>('');
-const artist = ref<Metadata>('');
-const copyright = ref<Metadata>('');
+const title = ref<string>('');
+const artist = ref<string>('');
+const copyright = ref<string>('');
 const isLoading = ref(false);
 
 async function getSongText() {
@@ -33,9 +32,9 @@ function parseChordPro(chordProCode: string): string {
   const song = parser.parse(chordProCode);
 
   const metadata = song.metadata.metadata;
-  title.value = metadata.title;
-  artist.value = metadata.artist;
-  copyright.value = metadata.copyright;
+  title.value = (metadata.title || '') as string;
+  artist.value = (metadata.artist || '') as string;
+  copyright.value = (metadata.copyright || '') as string;
 
   const formatter = new ChordSheetJS.HtmlDivFormatter();
   const disp = formatter.format(song);
@@ -49,9 +48,9 @@ getSongText();
 <template>
   <LoadingSpinner :is-loading="isLoading" />
 
-  <h1>{{ title }}</h1>
+  <TheHeader :title="title" />
 
-  <div v-html="songText"></div>
+  <div class="px-page" v-html="songText"></div>
 
   <footer>
     <ul>

@@ -74,6 +74,10 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+@theme {
+  --spacing-page: 1rem;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

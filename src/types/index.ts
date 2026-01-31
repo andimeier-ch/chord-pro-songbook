@@ -1,3 +1,5 @@
+// ----------- Endpoint /songs
+
 export interface Song {
   id: string;
   num: number;
@@ -18,6 +20,8 @@ export interface SongListResponse {
   status: string;
   type: string;
 }
+
+// ---------- Endpoint /json
 
 export interface ChordProMetadata {
   type: 'metadata';
@@ -48,3 +52,7 @@ type SongTextParagraph = string[];
 type SongTextHeading = string;
 
 export type SongTextFormat = (SongTextParagraph | SongTextHeading)[];
+
+// ------------- ChordSheetJS
+
+export type ChordSheetJSMetadata = string | string[] | undefined;
