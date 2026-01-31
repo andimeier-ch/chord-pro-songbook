@@ -5,6 +5,7 @@ import ChordSheetJS from 'chordsheetjs';
 import { useRoute } from 'vue-router';
 import LoadingSpinner from '@/components/LoadingSpinner.vue';
 import TheHeader from '@/components/TheHeader.vue';
+import TheFooter from '@/components/TheFooter.vue';
 
 const route = useRoute();
 const uuid = route.params.uuid as string;
@@ -50,14 +51,9 @@ getSongText();
 
   <TheHeader :title="title" />
 
-  <div class="px-page" v-html="songText"></div>
+  <main class="px-page" v-html="songText"></main>
 
-  <footer>
-    <ul>
-      <li v-if="artist">Komponist: {{ artist }}</li>
-      <li v-if="copyright">&copy; {{ copyright }}</li>
-    </ul>
-  </footer>
+  <TheFooter :artist="artist" :copyright="copyright" />
 </template>
 
 <style>
