@@ -9,6 +9,7 @@ import ItemActions from '@/components/ui/item/ItemActions.vue';
 import ItemSeparator from '@/components/ui/item/ItemSeparator.vue';
 import ItemTitle from '@/components/ui/item/ItemTitle.vue';
 import { ChevronRight } from 'lucide-vue-next';
+import LoadingSpinner from '@/components/LoadingSpinner.vue';
 
 const songs = ref<Song[]>([]);
 const isLoading = ref<boolean>(false);
@@ -30,7 +31,7 @@ getSongs();
 </script>
 
 <template>
-  <p v-if="isLoading">Loading ...</p>
+  <LoadingSpinner :is-loading="isLoading" />
 
   <ItemGroup>
     <template v-for="song in songs" :key="song.uuid">

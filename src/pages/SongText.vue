@@ -3,6 +3,7 @@ import fetchSongData from '@/lib/fetchSongData';
 import { ref } from 'vue';
 import ChordSheetJS from 'chordsheetjs';
 import { useRoute } from 'vue-router';
+import LoadingSpinner from '@/components/LoadingSpinner.vue';
 
 type Metadata = string | string[] | undefined;
 
@@ -46,6 +47,8 @@ getSongText();
 </script>
 
 <template>
+  <LoadingSpinner :is-loading="isLoading" />
+
   <h1>{{ title }}</h1>
 
   <div v-html="songText"></div>
