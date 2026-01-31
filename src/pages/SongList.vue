@@ -2,6 +2,13 @@
 import fetchSongData from '@/lib/fetchSongData';
 import { ref } from 'vue';
 import type { Song, SongListResponse } from '@/types';
+import ItemGroup from '@/components/ui/item/ItemGroup.vue';
+import Item from '@/components/ui/item/Item.vue';
+import ItemContent from '@/components/ui/item/ItemContent.vue';
+import ItemActions from '@/components/ui/item/ItemActions.vue';
+import ItemSeparator from '@/components/ui/item/ItemSeparator.vue';
+import ItemTitle from '@/components/ui/item/ItemTitle.vue';
+import { ChevronRight } from 'lucide-vue-next';
 
 const songs = ref<Song[]>([]);
 const isLoading = ref<boolean>(false);
@@ -25,13 +32,21 @@ getSongs();
 <template>
   <p v-if="isLoading">Loading ...</p>
 
-  <ul>
-    <li v-for="song in songs" :key="song.uuid">
+  <ItemGroup>
+    <template v-for="song in songs" :key="song.uuid">
       <RouterLink :to="{ name: 'song', params: { uuid: uuidWithoutProtocol(song.uuid) } }">
-        {{ song.num }} {{ song.title }}
+        <Item>
+          <ItemContent>
+            <ItemTitle>{{ song.num }} {{ song.title }}</ItemTitle>
+          </ItemContent>
+
+          <ItemActions><ChevronRight /></ItemActions>
+        </Item>
       </RouterLink>
-    </li>
-  </ul>
+
+      <ItemSeparator></ItemSeparator>
+    </template>
+  </ItemGroup>
 </template>
 
 <style scoped></style>
