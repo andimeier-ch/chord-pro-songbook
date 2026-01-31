@@ -10,6 +10,7 @@ import ItemSeparator from '@/components/ui/item/ItemSeparator.vue';
 import ItemTitle from '@/components/ui/item/ItemTitle.vue';
 import { ChevronRight } from 'lucide-vue-next';
 import LoadingSpinner from '@/components/LoadingSpinner.vue';
+import ItemMedia from '@/components/ui/item/ItemMedia.vue';
 
 const songs = ref<Song[]>([]);
 const isLoading = ref<boolean>(false);
@@ -37,8 +38,10 @@ getSongs();
     <template v-for="song in songs" :key="song.uuid">
       <RouterLink :to="{ name: 'song', params: { uuid: uuidWithoutProtocol(song.uuid) } }">
         <Item>
+          <ItemMedia>{{ song.num }}</ItemMedia>
+
           <ItemContent>
-            <ItemTitle>{{ song.num }} {{ song.title }}</ItemTitle>
+            <ItemTitle>{{ song.title }}</ItemTitle>
           </ItemContent>
 
           <ItemActions><ChevronRight /></ItemActions>
