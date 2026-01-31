@@ -7,7 +7,7 @@ const router = createRouter({
   routes: [
     { path: '/', redirect: '/songs' },
     { path: '/songs', component: SongList },
-    { path: '/song/:uuid', component: SongText },
+    { path: '/song/:uuid', name: 'song', component: SongText },
   ],
 });
 

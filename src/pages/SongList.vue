@@ -15,6 +15,10 @@ async function getSongs() {
   isLoading.value = false;
 }
 
+function uuidWithoutProtocol(uuidWithProtocol: string): string {
+  return uuidWithProtocol.replace('page://', '');
+}
+
 getSongs();
 </script>
 
@@ -22,7 +26,11 @@ getSongs();
   <p v-if="isLoading">Loading ...</p>
 
   <ul>
-    <li v-for="song in songs" :key="song.num">{{ song.num }} {{ song.title }}</li>
+    <li v-for="song in songs" :key="song.uuid">
+      <RouterLink :to="{ name: 'song', params: { uuid: uuidWithoutProtocol(song.uuid) } }">
+        {{ song.num }} {{ song.title }}
+      </RouterLink>
+    </li>
   </ul>
 </template>
 
