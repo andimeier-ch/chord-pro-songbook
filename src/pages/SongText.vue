@@ -1,26 +1,47 @@
 <script setup lang="ts">
 import fetchSongData from '@/lib/fetchSongData';
 import { ref } from 'vue';
-import ChordSheetJS from 'chordsheetjs';
+import ChordSheetJS, { ChordLyricsPair, Tag } from 'chordsheetjs';
+import type { Paragraph } from 'chordsheetjs';
 import { useRoute } from 'vue-router';
 import LoadingSpinner from '@/components/LoadingSpinner.vue';
 import TheHeader from '@/components/TheHeader.vue';
 import TheFooter from '@/components/TheFooter.vue';
+import TheHeading from '@/components/atoms/TheHeading.vue';
+
+type ParagraphLine = string;
+
+type ParagraphObject = {
+  id: number;
+  heading: string;
+  lines: ParagraphLine[];
+};
 
 const route = useRoute();
 const uuid = route.params.uuid as string;
 
-const songText = ref<string>('');
+const isLoading = ref(false);
 const title = ref<string>('');
 const artist = ref<string>('');
 const copyright = ref<string>('');
-const isLoading = ref(false);
+const paragraphs = ref<ParagraphObject[]>([]);
 
 async function getSongText() {
   isLoading.value = true;
 
   const result = await fetchSongData(`/api/song/${uuid}/chordpro`);
-  songText.value = parseChordPro(result);
+
+  const {
+    title: titleValue,
+    artist: artistValue,
+    copyright: copyrightValue,
+    paragraphs: paragraphsValue,
+  } = parseChordPro(result);
+
+  title.value = titleValue;
+  artist.value = artistValue;
+  copyright.value = copyrightValue;
+  paragraphs.value = paragraphsValue;
 
   isLoading.value = false;
 }
@@ -28,19 +49,51 @@ async function getSongText() {
 /**
  * ChordSheetJS documentation: https://martijnversluis.github.io/ChordSheetJS/
  */
-function parseChordPro(chordProCode: string): string {
+function parseChordPro(chordProCode: string) {
   const parser = new ChordSheetJS.ChordProParser();
   const song = parser.parse(chordProCode);
-
   const metadata = song.metadata.metadata;
-  title.value = (metadata.title || '') as string;
-  artist.value = (metadata.artist || '') as string;
-  copyright.value = (metadata.copyright || '') as string;
 
-  const formatter = new ChordSheetJS.HtmlDivFormatter();
-  const disp = formatter.format(song);
+  return {
+    title: (metadata.title || '') as string,
+    artist: (metadata.artist || '') as string,
+    copyright: (metadata.copyright || '') as string,
+    paragraphs: formParagraphsData(song.bodyParagraphs),
+  };
+}
 
-  return disp;
+function formParagraphsData(paragraphData: Paragraph[]) {
+  const paragraphsArray: ParagraphObject[] = [];
+
+  paragraphData.forEach((paragraph, index) => {
+    const paragraphObject: ParagraphObject = {
+      id: index,
+      heading: '',
+      lines: [],
+    };
+
+    paragraph.lines.forEach((line) => {
+      const paragraphLine: string[] = [];
+
+      line.items.forEach((item) => {
+        if (item instanceof ChordLyricsPair && item.lyrics) {
+          paragraphLine.push(item.lyrics);
+        }
+
+        if (item instanceof Tag && item.name && item.value) {
+          paragraphObject.heading = item.value;
+        }
+      });
+
+      if (paragraphLine.length > 0) {
+        paragraphObject.lines.push(paragraphLine.join(' ').replace(/\s+/g, ' ').trim());
+      }
+    });
+
+    paragraphsArray.push(paragraphObject);
+  });
+
+  return paragraphsArray;
 }
 
 getSongText();
@@ -51,39 +104,20 @@ getSongText();
 
   <TheHeader :title="title" />
 
-  <main class="px-page" v-html="songText"></main>
+  <main class="px-page">
+    <template v-for="paragraph in paragraphs" :key="paragraph.id">
+      <TheHeading hierarchy="2" class="mt-12 first:mt-4 mb-2">
+        {{ paragraph.heading }}
+      </TheHeading>
+
+      <p class="mb-12">
+        <template v-for="(line, index) in paragraph.lines" :key="`${paragraph.id}-${index}`">
+          {{ line }}
+          <br />
+        </template>
+      </p>
+    </template>
+  </main>
 
   <TheFooter :artist="artist" :copyright="copyright" />
 </template>
-
-<style>
-.title,
-.subtitle {
-  display: none;
-}
-
-.paragraph {
-  margin-bottom: 1.5rem;
-}
-
-.comment,
-.label {
-  margin-bottom: 0.2rem;
-  font-weight: bold;
-}
-
-.row {
-  display: flex;
-  gap: 0 3px;
-  align-items: end;
-  flex-wrap: wrap;
-}
-
-.chord {
-  display: none;
-}
-
-.column:has(.lyrics:empty) {
-  display: none;
-}
-</style>
