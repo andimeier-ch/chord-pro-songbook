@@ -74,11 +74,16 @@ getSongText();
 
 .row {
   display: flex;
-  gap: 0 4px;
+  gap: 0 3px;
   align-items: end;
+  flex-wrap: wrap;
 }
 
 .chord {
+  display: none;
+}
+
+.column:has(.lyrics:empty) {
   display: none;
 }
 </style>

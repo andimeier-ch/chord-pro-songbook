@@ -10,7 +10,11 @@ const fontSizes = {
 </script>
 
 <template>
-  <component :is="`h${hierarchy}`" class="font-bold" :class="`text-${fontSizes[hierarchy]}`">
+  <component
+    :is="`h${hierarchy}`"
+    class="font-bold tracking-tight text-balance"
+    :class="`text-${fontSizes[hierarchy]}`"
+  >
     <slot />
   </component>
 </template>
