@@ -7,7 +7,9 @@ defineProps<{
 </script>
 
 <template>
-  <header class="flex items-center pt-12 pb-4 px-page sticky -top-8 bg-white">
+  <header class="py-4 px-page sticky top-0 bg-white">
+    <slot name="action" />
+
     <TheHeading hierarchy="1">{{ title }}</TheHeading>
   </header>
 </template>

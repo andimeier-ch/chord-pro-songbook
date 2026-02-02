@@ -3,11 +3,13 @@ import fetchSongData from '@/lib/fetchSongData';
 import { ref } from 'vue';
 import ChordSheetJS, { ChordLyricsPair, Tag } from 'chordsheetjs';
 import type { Paragraph } from 'chordsheetjs';
-import { useRoute } from 'vue-router';
+import { useRoute, RouterLink } from 'vue-router';
 import LoadingSpinner from '@/components/LoadingSpinner.vue';
 import TheHeader from '@/components/TheHeader.vue';
 import TheFooter from '@/components/TheFooter.vue';
 import TheHeading from '@/components/atoms/TheHeading.vue';
+import Button from '@/components/ui/button/Button.vue';
+import { ChevronLeft } from 'lucide-vue-next';
 
 type ParagraphLine = string;
 
@@ -102,7 +104,16 @@ getSongText();
 <template>
   <LoadingSpinner :is-loading="isLoading" />
 
-  <TheHeader :title="title" />
+  <TheHeader :title="title">
+    <template #action>
+      <RouterLink to="/songs" class="inline-block -ml-4 text-link-foreground">
+        <Button variant="ghost" size="lg">
+          <ChevronLeft />
+          Lieder
+        </Button>
+      </RouterLink>
+    </template>
+  </TheHeader>
 
   <main class="px-page">
     <template v-for="paragraph in paragraphs" :key="paragraph.id">
