@@ -11,6 +11,7 @@ import ItemTitle from '@/components/ui/item/ItemTitle.vue';
 import { ChevronRight } from 'lucide-vue-next';
 import LoadingSpinner from '@/components/LoadingSpinner.vue';
 import ItemMedia from '@/components/ui/item/ItemMedia.vue';
+import TheHeader from '@/components/TheHeader.vue';
 
 const songs = ref<Song[]>([]);
 const isLoading = ref<boolean>(false);
@@ -33,6 +34,8 @@ getSongs();
 
 <template>
   <LoadingSpinner :is-loading="isLoading" />
+
+  <TheHeader title="FEG Langenthal Lieder" background="secondary" />
 
   <ItemGroup>
     <template v-for="song in songs" :key="song.uuid">
