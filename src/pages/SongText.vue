@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import fetchSongData from '@/lib/fetchSongData';
-import { ref } from 'vue';
+import { computed } from 'vue';
 import ChordSheetJS, { ChordLyricsPair, Tag } from 'chordsheetjs';
 import type { Paragraph } from 'chordsheetjs';
 import { useRoute, RouterLink } from 'vue-router';
@@ -10,6 +10,7 @@ import TheFooter from '@/components/TheFooter.vue';
 import TheHeading from '@/components/atoms/TheHeading.vue';
 import Button from '@/components/ui/button/Button.vue';
 import { ChevronLeft } from 'lucide-vue-next';
+import { useFetch } from '@/composables/useFetch';
 
 type ParagraphLine = string;
 
@@ -19,39 +20,27 @@ type ParagraphObject = {
   lines: ParagraphLine[];
 };
 
+type ChordProData = {
+  title: string;
+  artist: string;
+  copyright: string;
+  paragraphs: ParagraphObject[];
+};
+
 const route = useRoute();
 const uuid = route.params.uuid as string;
 
-const isLoading = ref(false);
-const title = ref<string>('');
-const artist = ref<string>('');
-const copyright = ref<string>('');
-const paragraphs = ref<ParagraphObject[]>([]);
+const { data: songData, isLoading, execute } = useFetch<ChordProData>();
 
-async function getSongText() {
-  isLoading.value = true;
-
-  const result = await fetchSongData(`/api/song/${uuid}/chordpro`);
-
-  const {
-    title: titleValue,
-    artist: artistValue,
-    copyright: copyrightValue,
-    paragraphs: paragraphsValue,
-  } = parseChordPro(result);
-
-  title.value = titleValue;
-  artist.value = artistValue;
-  copyright.value = copyrightValue;
-  paragraphs.value = paragraphsValue;
-
-  isLoading.value = false;
-}
+const title = computed(() => songData.value?.title ?? '');
+const artist = computed(() => songData.value?.artist ?? '');
+const copyright = computed(() => songData.value?.copyright ?? '');
+const paragraphs = computed(() => songData.value?.paragraphs ?? []);
 
 /**
  * ChordSheetJS documentation: https://martijnversluis.github.io/ChordSheetJS/
  */
-function parseChordPro(chordProCode: string) {
+function parseChordPro(chordProCode: string): ChordProData {
   const parser = new ChordSheetJS.ChordProParser();
   const song = parser.parse(chordProCode);
   const metadata = song.metadata.metadata;
@@ -64,7 +53,7 @@ function parseChordPro(chordProCode: string) {
   };
 }
 
-function formParagraphsData(paragraphData: Paragraph[]) {
+function formParagraphsData(paragraphData: Paragraph[]): ParagraphObject[] {
   const paragraphsArray: ParagraphObject[] = [];
 
   paragraphData.forEach((paragraph, index) => {
@@ -98,7 +87,10 @@ function formParagraphsData(paragraphData: Paragraph[]) {
   return paragraphsArray;
 }
 
-getSongText();
+execute(async () => {
+  const result = await fetchSongData(`/api/song/${uuid}/chordpro`);
+  return parseChordPro(result);
+});
 </script>
 
 <template>

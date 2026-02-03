@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import fetchSongData from '@/lib/fetchSongData';
-import { ref } from 'vue';
-import type { Song, SongListResponse } from '@/types';
+import { computed } from 'vue';
+import type { SongListResponse } from '@/types';
 import ItemGroup from '@/components/ui/item/ItemGroup.vue';
 import Item from '@/components/ui/item/Item.vue';
 import ItemContent from '@/components/ui/item/ItemContent.vue';
@@ -12,24 +12,16 @@ import { ChevronRight } from 'lucide-vue-next';
 import LoadingSpinner from '@/components/LoadingSpinner.vue';
 import ItemMedia from '@/components/ui/item/ItemMedia.vue';
 import TheHeader from '@/components/TheHeader.vue';
+import { useFetch } from '@/composables/useFetch';
 
-const songs = ref<Song[]>([]);
-const isLoading = ref<boolean>(false);
-
-async function getSongs() {
-  isLoading.value = true;
-
-  const songData: SongListResponse = await fetchSongData('/api/songs');
-  songs.value = songData.data;
-
-  isLoading.value = false;
-}
+const { data, isLoading, execute } = useFetch<SongListResponse>();
+const songs = computed(() => data.value?.data ?? []);
 
 function uuidWithoutProtocol(uuidWithProtocol: string): string {
   return uuidWithProtocol.replace('page://', '');
 }
 
-getSongs();
+execute(() => fetchSongData('/api/songs'));
 </script>
 
 <template>
