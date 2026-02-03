@@ -106,10 +106,9 @@ getSongText();
 
   <TheHeader :title="title">
     <template #action>
-      <RouterLink to="/songs" class="inline-block -ml-4 text-link-foreground">
-        <Button variant="ghost" size="lg">
-          <ChevronLeft />
-          Lieder
+      <RouterLink to="/songs" class="inline-block">
+        <Button variant="outline" size="icon-lg" class="rounded-full">
+          <ChevronLeft class="size-6" />
         </Button>
       </RouterLink>
     </template>
