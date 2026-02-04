@@ -6,10 +6,11 @@ import LoadingSpinner from '@/components/LoadingSpinner.vue';
 import TheHeader from '@/components/TheHeader.vue';
 import TheFooter from '@/components/TheFooter.vue';
 import TheHeading from '@/components/atoms/TheHeading.vue';
-import Button from '@/components/ui/button/Button.vue';
+// import Button from '@/components/ui/button/Button.vue';
 import { ChevronLeft } from 'lucide-vue-next';
 import { useFetch } from '@/composables/useFetch';
 import { parseChordPro, type SongData } from '@/lib/parseChordPro';
+import RoundIconButton from '@/components/RoundIconButton.vue';
 
 const route = useRoute();
 const uuid = route.params.uuid as string;
@@ -33,9 +34,7 @@ execute(async () => {
   <TheHeader :title="title">
     <template #action>
       <RouterLink to="/songs" class="inline-block">
-        <Button variant="outline" size="icon-lg" class="rounded-full">
-          <ChevronLeft class="size-6" />
-        </Button>
+        <RoundIconButton :icon="ChevronLeft" />
       </RouterLink>
     </template>
   </TheHeader>
