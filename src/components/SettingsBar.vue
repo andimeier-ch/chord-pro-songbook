@@ -10,7 +10,7 @@ import PopoverContent from './ui/popover/PopoverContent.vue';
 import { useFontSize } from '@/composables/useFontSize';
 import { useToggle } from '@vueuse/core';
 
-const { currentSize, canIncrease, canDecrease, increase, decrease } = useFontSize();
+const { currentSizeLabel, canIncrease, canDecrease, increase, decrease } = useFontSize();
 const settingsAreVisible = ref<boolean>(false);
 const toggleSettingVisibility = useToggle(settingsAreVisible);
 </script>
@@ -27,9 +27,9 @@ const toggleSettingVisibility = useToggle(settingsAreVisible);
             />
           </PopoverTrigger>
 
-          <PopoverContent class="flex gap-x-4 justify-center items-center w-auto">
+          <PopoverContent class="flex gap-x-2 justify-center items-center w-auto">
             <RoundIconButton :icon="Minus" :disabled="!canDecrease" @click="decrease" />
-            <span class="text-lg font-medium min-w-12 text-center">{{ currentSize }}px</span>
+            <span class="text-lg font-medium text-center">{{ currentSizeLabel }}</span>
             <RoundIconButton :icon="Plus" :disabled="!canIncrease" @click="increase" />
           </PopoverContent>
         </Popover>
