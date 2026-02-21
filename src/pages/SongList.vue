@@ -15,13 +15,9 @@ import TheHeader from '@/components/TheHeader.vue';
 import { useFetch } from '@/composables/useFetch';
 
 const { data, isLoading, execute } = useFetch<SongListResponse>();
-const songs = computed(() => data.value?.data ?? []);
+const songs = computed(() => data.value?.songs?.data ?? []);
 
-function uuidWithoutProtocol(uuidWithProtocol: string): string {
-  return uuidWithProtocol.replace('page://', '');
-}
-
-execute(() => fetchSongData('/api/songs'));
+execute(() => fetchSongData('/songs.json'));
 </script>
 
 <template>
@@ -31,7 +27,7 @@ execute(() => fetchSongData('/api/songs'));
 
   <ItemGroup>
     <template v-for="song in songs" :key="song.uuid">
-      <RouterLink :to="{ name: 'song', params: { uuid: uuidWithoutProtocol(song.uuid) } }">
+      <RouterLink :to="{ name: 'song', params: { slug: song.slug } }">
         <Item>
           <ItemMedia>{{ song.num }}</ItemMedia>
 

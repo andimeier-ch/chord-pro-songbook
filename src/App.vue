@@ -4,6 +4,5 @@ import SettingsBar from './components/SettingsBar.vue';
 
 <template>
   <RouterView />
-
   <SettingsBar />
 </template>

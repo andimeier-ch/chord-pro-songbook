@@ -6,14 +6,13 @@ import LoadingSpinner from '@/components/LoadingSpinner.vue';
 import TheHeader from '@/components/TheHeader.vue';
 import TheFooter from '@/components/TheFooter.vue';
 import TheHeading from '@/components/atoms/TheHeading.vue';
-// import Button from '@/components/ui/button/Button.vue';
 import { ChevronLeft } from 'lucide-vue-next';
 import { useFetch } from '@/composables/useFetch';
 import { parseChordPro, type SongData } from '@/lib/parseChordPro';
 import RoundIconButton from '@/components/RoundIconButton.vue';
 
 const route = useRoute();
-const uuid = route.params.uuid as string;
+const slug = route.params.slug as string;
 
 const { data, isLoading, execute } = useFetch<SongData>();
 
@@ -23,7 +22,7 @@ const copyright = computed(() => data.value?.copyright ?? '');
 const paragraphs = computed(() => data.value?.paragraphs ?? []);
 
 execute(async () => {
-  const result = await fetchSongData(`/api/song/${uuid}/chordpro`);
+  const result = await fetchSongData(`/songs/${slug}.chordpro`);
   return parseChordPro(result);
 });
 </script>

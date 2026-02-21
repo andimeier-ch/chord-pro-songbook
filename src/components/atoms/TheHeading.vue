@@ -4,8 +4,8 @@ defineProps<{
 }>();
 
 const fontSizes = {
-  1: '4xl',
-  2: 'sm',
+  1: 'text-4xl',
+  2: 'text-sm',
 };
 </script>
 
@@ -13,7 +13,7 @@ const fontSizes = {
   <component
     :is="`h${hierarchy}`"
     class="font-bold text-secondary-foreground tracking-tight text-balance"
-    :class="`text-${fontSizes[hierarchy]}`"
+    :class="`${fontSizes[hierarchy]}`"
   >
     <slot />
   </component>
