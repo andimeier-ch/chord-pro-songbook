@@ -3,7 +3,7 @@ import TheHeading from './atoms/TheHeading.vue';
 import { cn } from '@/lib/utils';
 
 const props = defineProps<{
-  title: string;
+  title?: string;
   background?: 'primary' | 'secondary' | 'background';
 }>();
 
@@ -17,6 +17,8 @@ const backgroundClasses = `bg-${backgroundColor}`;
       <slot name="action">&nbsp;</slot>
     </div>
 
-    <TheHeading hierarchy="1">{{ title }}</TheHeading>
+    <slot name="title">
+      <TheHeading hierarchy="1">{{ title }}</TheHeading>
+    </slot>
   </header>
 </template>
