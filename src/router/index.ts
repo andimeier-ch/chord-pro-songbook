@@ -1,4 +1,4 @@
-import SongList from '@/pages/SongList.vue';
+import { SongList } from '@chordpro/shared';
 import SongText from '@/pages/SongText.vue';
 import { createRouter, createWebHistory } from 'vue-router';
 

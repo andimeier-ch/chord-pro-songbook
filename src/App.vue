@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import SettingsBar from './components/SettingsBar.vue';
+import { SettingsBar } from '@chordpro/shared';
 </script>
 
 <template>

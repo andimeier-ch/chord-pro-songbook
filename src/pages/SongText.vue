@@ -1,15 +1,9 @@
 <script setup lang="ts">
-import fetchSongData from '@/lib/fetchSongData';
+import { fetchSongData, useFetch, LoadingSpinner, TheHeader, TheFooter, TheHeading, RoundIconButton } from '@chordpro/shared';
 import { computed } from 'vue';
 import { useRoute, RouterLink } from 'vue-router';
-import LoadingSpinner from '@/components/LoadingSpinner.vue';
-import TheHeader from '@/components/TheHeader.vue';
-import TheFooter from '@/components/TheFooter.vue';
-import TheHeading from '@/components/atoms/TheHeading.vue';
 import { ChevronLeft } from 'lucide-vue-next';
-import { useFetch } from '@/composables/useFetch';
 import { parseChordPro, type SongData } from '@/lib/parseChordPro';
-import RoundIconButton from '@/components/RoundIconButton.vue';
 
 const route = useRoute();
 const slug = route.params.slug as string;
